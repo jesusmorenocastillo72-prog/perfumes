@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eclat des Fleurs - Perfumes Artesanales</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+    <div id="login-screen">
+        <div class="login-box">
+            <h2>BIENVENIDO A<br>ECLAT DE FLEURS</h2>
+            <p>Para poder acceder, completa tu registro</p>
+            <form id="login-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nombre">Nombre</label>
+                        <input type="text" id="nombre" placeholder="Ingresa tu nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="apellido">Apellido</label>
+                        <input type="text" id="apellido" placeholder="Ingresa tu apellido" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="email">Correo Electrónico</label>
+                    <input type="email" id="email" placeholder="ejemplo@correo.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="telefono">Teléfono</label>
+                    <input type="tel" id="telefono" placeholder="10 dígitos" required>
+                </div>
+                <div class="form-group">
+                    <label for="fecha_nacimiento">Fecha de Nacimiento</label>
+                    <input type="date" id="fecha_nacimiento" required>
+                </div>
+                <div class="form-group">
+                    <label for="genero">Género</label>
+                    <select id="genero" required>
+                        <option value="">Selecciona...</option>
+                        <option value="femenino">Femenino</option>
+                        <option value="masculino">Masculino</option>
+                        <option value="no-binario">No Binario</option>
+                        <option value="otro">Prefiero no decir</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; padding: 12px;">Entrar a la
+                    Tienda</button>
+            </form>
+            <p style="margin-top: 15px;"><small>Al registrarte, aceptas nuestros términos y condiciones.</small></p>
+        </div>
+    </div>
+
+    <div id="product-modal" class="product-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Detalles del Producto</h2>
+                <button class="close-modal" id="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="modal-image" src="" alt="">
+                </div>
+                <div class="modal-details">
+                    <h3 id="modal-name"></h3>
+                    <p class="category" id="modal-category"></p>
+                    <p class="description" id="modal-description"></p>
+                    <div class="notes-section">
+                        <h4 class="notes-title">Notas Olfativas</h4>
+                        <div class="notes-list">
+                            <div class="note-column">
+                                <h4>Salida</h4>
+                                <p id="modal-top-notes"></p>
+                            </div>
+                            <div class="note-column">
+                                <h4>Corazón</h4>
+                                <p id="modal-heart-notes"></p>
+                            </div>
+                            <div class="note-column">
+                                <h4>Fondo</h4>
+                                <p id="modal-base-notes"></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="details-info">
+                        <p><strong>Concentración:</strong> <span id="modal-concentration"></span></p>
+                        <p><strong>Duración:</strong> <span id="modal-longevity"></span></p>
+                        <p><strong>Temporada ideal:</strong> <span id="modal-season"></span></p>
+                        <p><strong>Ocasión recomendada:</strong> <span id="modal-occasion"></span></p>
+                        <p><strong>Inspiración:</strong> <span id="modal-inspiration"></span></p>
+                    </div>
+                    <p class="price" id="modal-price"></p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="modal-add-to-cart">Añadir al Carrito</button>
+                <button class="btn-secondary" id="modal-close">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="checkout-modal" class="checkout-modal">
+        <div class="checkout-content">
+            <div class="checkout-header">
+                <h2>Finalizar Compra</h2>
+                <button class="close-checkout" id="close-checkout">&times;</button>
+            </div>
+            <div class="checkout-body">
+                <div class="checkout-form">
+                    <div class="checkout-section">
+                        <h3>Información de Envío</h3>
+                        <div class="form-group">
+                            <label for="checkout-name">Nombre Completo</label>
+                            <input type="text" id="checkout-name" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="checkout-email">Correo Electrónico</label>
+                                <input type="email" id="checkout-email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="checkout-phone">Teléfono</label>
+                                <input type="text" id="checkout-phone" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="checkout-address">Dirección</label>
+                            <input type="text" id="checkout-address" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="checkout-city">Ciudad</label>
+                                <input type="text" id="checkout-city" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="checkout-state">Estado</label>
+                                <input type="text" id="checkout-state" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="checkout-zip">Código Postal</label>
+                                <input type="text" id="checkout-zip" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="checkout-section">
+                        <h3>Método de Pago</h3>
+                        <div class="payment-methods">
+                            <div class="payment-method" data-method="credit-card">
+                                <i>💳</i>
+                                <span>Tarjeta</span>
+                            </div>
+                            <div class="payment-method" data-method="paypal">
+                                <i>🅿️</i>
+                                <span>PayPal</span>
+                            </div>
+                            <div class="payment-method" data-method="transfer">
+                                <i>🏦</i>
+                                <span>Transferencia</span>
+                            </div>
+                        </div>
+                        <div id="credit-card-form" class="payment-form">
+                            <div class="form-group">
+                                <label for="card-number">Número de Tarjeta</label>
+                                <input type="text" id="card-number" placeholder="1234 5678 9012 3456">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="card-expiry">Fecha de Vencimiento</label>
+                                    <input type="text" id="card-expiry" placeholder="MM/AA">
+                                </div>
+                                <div class="form-group">
+                                    <label for="card-cvv">CVV</label>
+                                    <input type="text" id="card-cvv" placeholder="123">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="card-name">Nombre en la Tarjeta</label>
+                                <input type="text" id="card-name">
+                            </div>
+                        </div>
+                        <div id="paypal-form" class="payment-form" style="display: none;">
+                            <p>Serás redirigido a PayPal para completar tu pago de forma segura.</p>
+                        </div>
+                        <div id="transfer-form" class="payment-form" style="display: none;">
+                            <p>Recibirás nuestras datos bancarios para realizar la transferencia.</p>
+                        </div>
+                    </div>
+                    <div class="checkout-section">
+                        <h3>Información de Facturación</h3>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="same-as-shipping" checked>
+                                Usar la misma información de envío para facturación
+                            </label>
+                        </div>
+                        <div id="billing-info" style="display: none;">
+
+                        </div>
+                        <div class="form-group">
+                            <label for="rfc">RFC (opcional)</label>
+                            <input type="text" id="rfc">
+                        </div>
+                    </div>
+                    <div class="terms-conditions">
+                        <input type="checkbox" id="accept-terms" required>
+                        <label for="accept-terms">Acepto los <a href="#">términos y condiciones</a> y la <a
+                                href="#">política de privacidad</a></label>
+                    </div>
+                </div>
+                <div class="checkout-summary">
+                    <h3>Resumen del Pedido</h3>
+                    <div class="order-items" id="checkout-items">
+
+                    </div>
+                    <div class="summary-item">
+                        <span>Subtotal</span>
+                        <span id="checkout-subtotal">$0.00</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Envío</span>
+                        <span id="checkout-shipping">$0.00</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Impuestos</span>
+                        <span id="checkout-tax">$0.00</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Descuento</span>
+                        <span id="checkout-discount">-$0.00</span>
+                    </div>
+                    <div class="summary-total">
+                        <span>Total</span>
+                        <span id="checkout-total">$0.00</span>
+                    </div>
+                </div>
+            </div>
+            <div class="checkout-footer">
+                <button class="btn-secondary" id="cancel-checkout">Cancelar</button>
+                <button class="btn-primary" id="confirm-order">Confirmar Pedido</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="cart-notification">
+        Producto Agregado al Carrito
+    </div>
+
+    <div id="purchase-success-notification">
+        ¡Compra realizada con éxito! Recibirás un correo electrónico con los detalles.
+    </div>
+
+    <div id="cart-section">
+        <div class="cart-header">
+            <h2>Mi Carrito (<span id="cart-item-count">0</span>)</h2>
+            <button id="close-cart">×</button>
+        </div>
+        <div class="cart-items" id="cart-items-container">
+            <p id="empty-cart-message">Tu carrito está vacío.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-amount">$0.00</span>
+            </div>
+            <button class="btn-primary" style="width: 100%;" id="checkout-button">Finalizar Compra</button>
+        </div>
+    </div>
+
+    <div id="main-content" style="display: none;">
+
+        <header class="main-header">
+            <div class="logo">ECLAT DE FLEURS</div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#caballeros">Caballeros</a></li>
+                    <li><a href="#damas">Damas</a></li>
+                    <li><a href="#adolescentes">Adolescentes</a></li>
+                    <li><a href="#ninos">Niños</a></li>
+                    <li><a href="#ninas">Niñas</a></li>
+                    <li><a href="#mascotas">Mascotas</a></li>
+                    <li><a href="#lgbt">LGBT</a></li>
+                    <li><a href="#registro" class="btn-secondary" style="border: none;"
+                            text-aline="center">Personalizado</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <div id="cart-icon">
+                    🛒
+                    <span id="cart-count">0</span>
+                </div>
+                <a href="#">Hola, <span id="welcome-user">Usuario</span></a>
+            </div>
+        </header>
+
+        <section class="hero-section">
+            <h1>Perfumes con Notas Artesanales</h1>
+            <p>"Perfuma el aire con la esencia de tu Amor"</p>
+            <div class="highlight-offer">
+                <h2>Perfume Personalizado</h2>
+                <p>Obtén tu perfume personalizado y de regalo llévate dos mini perfumes de tu preferencia.</p>
+                <a href="#registro" class="btn-secondary">¡Crea tu Esencia Única!</a>
+            </div>
+        </section>
+
+        <section class="mini-offer-section">
+            <div class="mini-offer-box">
+                <p>¡MINI PERFUME EN OFERTA!</p>
+                <p>Compra 2 y llévate una vela aromática GRATIS.</p>
+            </div>
+        </section>
+
+        <section id="caballeros" class="product-catalog">
+            <h2 class="section-title">COLECCIÓN CABALLEROS</h2>
+            <div class="product-grid">
+                <div class="product-card" data-id="c1" data-name="Noir Essence" data-price="24000"
+                    data-category="Dulce">
+                    <img src="https://www.primor.eu/blog/wp-content/uploads/2023/08/MEJORES-PERF-CITRICOS-MUJER-1200x675.jpeg"
+                        alt="Noir Essence">
+                    <h3>Noir Essence</h3>
+                    <p class="category">Dulce te lleva el atardecer con Naranja Sanguina, Sándalo..</p>
+                    <p class="price">$2.400.00</p>
+                    <button class="btn-add">Añadir al Carrito</button>
+                </div>
+                <div class="product-card" data-id="c2" data-name="Éclat Des Fleur Pour Homme" data-price="800"
+                    data-category="Suave">
+                    <img src="https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/1711024156-1701373694-guerlain-tobacco-honey-eau-de-parfum-6568e6f1ec3f6.jpg?crop=0.800xw:1xh;center,top&resize=980:*"
+                        alt="Eclat Des Fleur Suave">
+                    <h3>Éclat Des Fleur Pour Homme</h3>
+                    <p class="category">Tu firma invisible, con Ámbar, Tabaco, Vainilla..</p>
+                    <p class="price">$800.00</p>
+                    <button class="btn-add">Añadir al Carrito</button>
+                </div>
+                <div class="product-card" data-id="c3" data-name="Éclat Des Fleur Pour Homme" data-price="1000"
+                    data-category="Fuertes">
+                    <img src="https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/1711030174-1574.jpg?crop=0.743xw:0.928xh;0.113xw,0.0717xh&resize=980:*"
+                        alt="Eclat Des Fleur Fuertes">
+                    <h3>Éclat Des Fleur Pour Homme</h3>
+                    <p class="category">El eco de un sueño empieza con Peonía, Algodón de Azúcar, Almizcle Blanco.</p>
+                    <p class="price">$1.000.00</p>
+                    <button class="btn-add">Añadir al Carrito</button>
+                </div>
+                <div class="product-card" data-id="c4" data-name="Feromonas" data-price="2000"
+                    data-category="Eclat Des Fleur">
+                    <img src="https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/1711031781-back-to-black-kiian-aphrodisiac-perfume-hombre-65fc45d96923d.png?crop=1xw:1xh;center,top&resize=980:*"
+                        alt="Eclat Des Fleur Feromonas">
+                    <h3>Feromonas</h3>
+                    <p class="category">Eclat Des Fleur con Cuero, Pimienta Negra</p>
+                    <p class="price">$2.000.00</p>
+                    <button class="btn-add">Añadir al Carrito</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="damas" class="product-catalog bg-gray">
+            <h2 class="section-title">COLECCIÓN DAMA</h2>
+            <div class="product-grid">
+                <div class="product-card" data-id="d1" data-name="Fragancia Apasionante" data-price="2000"
+                    data-category="Eclat de Fleurs">
+                    <img src="https://i5.walmartimages.com/asr/c9956b2a-9d98-474f-80e9-15046a613712.67f9f4250f98df04b17759e18ed3bd1b.jpeg?odnHeight=612&odnWidth=612&odnBg=FFFFFF"
+                        alt="Fragancia Apasionante">
+                    <h3>Fragancia Apasionante</h3>
+                    <p class="category">Un secreto en la piel con Leche de Coco, Flor de Tiaré, Miel.</p>
+                    <p class="price">$2.800.00</p>
+                    <button class="btn-add">Añadir al Carrito</button>
+                </div>
+                <div class="product-card" data-id="d2" data-name="Fragancia Suave" data-price="3000"
+                    data-category="éclat des fleurs">
+                    <img src="https://media.gq.com.mx/photos/64938d9448a0450eaa66844b/16:9/w_1600,c_limit/Perfumes-con-cedro.jpg"
+                        alt="Fragancia Suave">
+                    <h3>Fragancia Suave</h3>
+                    <p class="category">éclat des fleurs con Incienso, Iris, Madera de Cedro.</p>
+                    <p class="price">$3.000.00</p>
+                    <button class="btn-add">Añadir al Carrito</button>
+                </div>
+                <div class="product-card" data-id="d3" data-name="Fragancia Fuerte" data-price="809"
+                    data-category="Eclat Fleurs">
+                    <img src="https://s3.ppllstatics.com/mujerhoy/www/multimedia/202307/13/media/cortadas/perfumes-con-lavanda-petit-matin-edp-70ml-kKsE--624x624@MujerHoy.jpeg"
+                        alt="Fragancia Fuerte">
+                    <h3>Fragancia Fuerte</h3>
+                    <p class="category">Despierta la noche.con Café, Jazmín, Vetiver.</p>
+                    <p class="price">$1.500.00</p>
+                    <button class="btn-add">Añadir al Carrito</button>
+                </div>
+                <div class="product-card" data-id="d4" data-name="Fragancia Floral" data-price="1000"
+                    data-category="Única, Bella, Radiante">
+                    <img src="https://static.vecteezy.com/system/resources/previews/012/877/886/non_2x/a-luxurious-bottle-of-women-s-perfume-with-notes-of-peony-delicate-floral-fragrance-the-expression-of-natural-odors-pink-background-photo.jpg"
+                        alt="Fragancia Floral">
+                    <h3>Fragancia Floral</h3>
+                    <p class="category">Única, Bella, Radiante con Lavanda, Salvia.</p>
+                    <p class="price">$10.000.00</p>
+                    <button class="btn-add">Añadir al Carrito</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="adolescentes" class="product-catalog">
+            <h2 class="section-title">COLECCIÓN ADOLESCENTES</h2>
+            <div class="product-grid">
+                <div class="product-card" data-id="a1" data-name="Fragancia Alma" data-price="400"
+                    data-category="Adolescente">
+                    <img src="https://image.made-in-china.com/202f0j00bcqeBTuYbwkU/Wholesale-Original-Brand-Perfume-100ml-Long-Lasting-Edt-Floral-Fruity-Fragrance-Women-s-Perfume.webp"
+                        alt="Fragancia Alma">
+                    <h3>Fragancia Alma</h3>
+                    <p class="category">Inolvidable con Rosa, Lirio del Valle, Grosella Negra</p>
+                    <p class="price">$400.00</p>
+                    <button class="btn-add">Añadir al Carrito</button>
+                </div>
+                <div class="product-card" data-id="a2" data-name="Lovely" data-price="547" data-category="Adolescente">
+                    <img src="https://media.gq.com.mx/photos/5ecea030903edb4f897a62bc/master/w_1600%2Cc_limit/TOMFORD.jpg"
+                        alt="Fragancia Lovely">
+                    <h3>TOMFORD</h3>
+                    <p class="category">Respira el lujo con Tabaco, Oud, Praliné, Ciruela Negra, Licor</p>
+                    <p class="price">$9800.00</p>
+                    <button class="btn-add">Añadir al Carrito</button>
+                </div>
+                <div class="product-card" data-id="a3" data-name="Fragancia Platino" data-price="24000"
+                    data-category="Éclat des Fleurs">
+                    <img src="https://www.bellaroma.mx/wp-content/uploads/2023/11/one-million-parfum-paco-rabanne-de-hombre.jpg"
+                        alt="Fragancia Platino">
+                    <h3>Fragancia Platino</h3>
+                    <p class="category">El primer encuentro es con Pera, Freesia, Haba Tonka.</p>
+                    <p class="price">$240.000</p>
+                    <button class="btn-add">Añadir al Carrito</button>
+                </div>
+                <div class="product-card" data-id="a4" data-name="Jeune Holuar" data-price="2890"
+                    data-category="Éclat des Fleur">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqPeI7YkLS7WnBTxNPiM6KRulhDpZ12k72NA&s"
+                        alt="Eclat des Fleur Pour Jeune Holuar">
+                    <h3>Jeune Holuar</h3>
+                    <p class="category">Pura electricidad con Menta, Jengibre, Notas Ozónicas</p>
+                    <p class="price">$2.890</p>
+                    <button class="btn-add">Añadir al Carrito</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="ninos" class="product-catalog bg-gray">
+            <h2 class="section-title">COLECCIÓN NIÑOS</h2>
+            <div class="product-grid">
+                <div class="product-card" data-id="n1" data-name="Aventura Cítrica" data-price="901"
+                    data-category="Éclat Kids">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEvPgGrTP_zc4l8-jbw2DTjpU0ENBmw8H1_Q&s"
+                        alt="Fragancia Aventura">
+                    <h3>Aventura Cítrica</h3>
+                    <p class="category">Tu momento ahora con Pomelo, Magnolia,</p>
+                    <p class="price">$901</p>
+                    <button class="btn-add">Añadir al Carrito</button>
+                </div>
+                <div class="product-card" data-id="n2" data-name="Deporte Extremo" data-price="1098"
+                    data-category="Fuerte">
+                    <img src="https://media.glamour.mx/photos/62a75924828705057b59b06f/master/w_1600%2Cc_limit/perfumes_citricos_calvinklein.jpg"
+                        alt="Fragancia Deporte">
+                    <h3>Deporte Extremo</h3>
+                    <p class="category">Fuerte y activo</p>
+                    <p class="price">$1.098</p>
+                    <button class="btn-add">Añadir al Carrito</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="ninas" class="product-catalog">
+            <h2 class="section-title">COLECCIÓN NIÑAS</h2>
+            <div class="product-grid">
+                <div class="product-card" data-id="na1" data-name="Sueño de Princesa" data-price="27000"
+                    data-category="Dulce">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRga7ukKh4i-DpH5chDbYSaj5jEgCQifuy6pA&s"
+                        alt="Fragancia Princesa">
+                    <h3>Sueño de Princesa</h3>
+                    <p class="category">Dulce elegancia</p>
+                    <p class="price">$27.000</p>
+                    <button class="btn-add">Añadir al Carrito</button>
+                </div>
+                <div class="product-card" data-id="na2" data-name="Burbujas de Magia" data-price="2890"
+                    data-category="Suave">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRLa-gvmcwp6rh0cLAjVUnmWd9PYMaLGXldQ&s"
+                        alt="Fragancia Magia">
+                    <h3>Burbujas de Magia</h3>
+                    <p class="category">Suave como un petalo</p>
+                    <p class="price">$2.890</p>
+                    <button class="btn-add">Añadir al Carrito</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="mascotas" class="product-catalog bg-gray">
+            <h2 class="section-title">COLECCIÓN MASCOTAS</h2>
+            <div class="product-grid">
+                <div class="product-card" data-id="m1" data-name="Aroma a Mañana" data-price="500"
+                    data-category="Para Perritos">
+                    <img src="https://media.cnn.com/api/v1/images/stellar/prod/cnne-1733151-dg-ff-ec-dog-1-fefe-100ml-8054754404296-jpg-5-4-300dpi-cmyk.jpg?c=16x9&q=h_833,w_1480,c_fill"
+                        alt="Fragancia para Perritos">
+                    <h3>Aroma a Mañana</h3>
+                    <p class="category">Para Perritos que dejen huella</p>
+                    <p class="price">$500</p>
+                    <button class="btn-add">Añadir al Carrito</button>
+                </div>
+                <div class="product-card" data-id="m2" data-name="Frescura del Bosque" data-price="550"
+                    data-category="Para Gatitos">
+                    <img src="https://s3.amazonaws.com/arc-wordpress-client-uploads/infobae-wp/wp-content/uploads/2017/03/17091114/perfume-gato-1920.jpg"
+                        alt="Fragancia para Gatitos">
+                    <h3>Frescura del Bosque</h3>
+                    <p class="category">Para Gatitos llenos de vidas</p>
+                    <p class="price">$550</p>
+                    <button class="btn-add">Añadir al Carrito</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="lgbt" class="product-catalog">
+            <h2 class="section-title">COLECCIÓN ORGULLO / LGBT</h2>
+            <div class="product-grid">
+                <div class="product-card" data-id="l1" data-name="Éclat Pride" data-price="3500"
+                    data-category="Sin Género">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9R1On0G2bahXhHuAuHvyky4TKRDRxFFHGsA&s"
+                        alt="Fragancia Arcoiris">
+                    <h3>Éclat Pride</h3>
+                    <p class="category">Sin Género</p>
+                    <p class="price">$3.500</p>
+                    <button class="btn-add">Añadir al Carrito</button>
+                </div>
+                <div class="product-card" data-id="l2" data-name="Libertad Absoluta" data-price="3200"
+                    data-category="Unisex">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQB9kPBTHV7PGAqAU4olSTcUUuCDEH7sID1Nw&s"
+                        alt="Fragancia Libertad">
+                    <h3>Libertad Absoluta</h3>
+                    <p class="category">Unisex</p>
+                    <p class="price">$3.200</p>
+                    <button class="btn-add">Añadir al Carrito</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="registro" class="registration-form bg-gray">
+            <h2 class="section-title">Crea tu Perfume Personalizado</h2>
+            <p>Completa el siguiente formulario para iniciar la experiencia de tu fragancia única.</p>
+            <form>
+                <div class="form-group">
+                    <label for="nombre">Ingresa tu nombre</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                </div>
+                <div class="form-group">
+                    <label for="edad">¿Cuántos años tienes?</label>
+                    <input type="number" id="edad" name="edad" required>
+                </div>
+                <div class="form-group">
+                    <label for="fecha_nacimiento">Fecha de nacimiento</label>
+                    <input type="date" id="fecha_nacimiento" name="fecha_nacimiento" required>
+                </div>
+                <div class="form-group">
+                    <label for="correo">Correo electrónico</label>
+                    <input type="email" id="correo" name="correo" required>
+                </div>
+                <div class="form-group">
+                    <label for="genero">Género</label>
+                    <select id="genero" name="genero">
+                        <option value="">Selecciona...</option>
+                        <option value="femenino">Femenino</option>
+                        <option value="masculino">Masculino</option>
+                        <option value="no-binario">No Binario</option>
+                        <option value="otro">Prefiero no decir</option>
+                    </select>
+                </div>
+                <div class="direction">
+                    <label for="direccion">Explica como quieres tu perfume</label>
+                    <input type="text" id="direccion" name="direccion" required>
+                </div>
+                <div id="des">
+                    <label for="explica">Ingresa tu Direccion</label>
+                    <input type="text" id="explica" required>
+                </div>
+                <div class="metododepago">
+                    <label for="metododepago">Método de pago</label>
+                    <select id="metododepago" name="metododepago">
+                        <option value="">Selecciona...</option>
+                        <option value="tarjeta">Tarjeta de crédito/débito</option>
+                        <option value="paypal">PayPal</option>
+                        <option value="transferencia">Transferencia bancaria</option>
+                    </select>
+                    <label for="tar" style="display:block; margin-top:15px;">Ingresa los numeros de tu Tarjeta</label>
+                    <input id="tar" type="number" name="tarjeta" placeholder="Ingresa los digitos de tu tarjeta"
+                        required>
+                </div>
+                <button type="submit" class="btn-primary">Enviar Solicitud</button>
+            </form>
+        </section>
+
+        <footer class="main-footer">
+            <p>&copy; 2025 Eclat des Fleurs. Todos los derechos reservados.</p>
+            <p>Contacto <a href="info@eclat des fleur.com.mx"></a></p>
+            <p>Horario de Lun - Vie / 9:00 AM - 6:00 PM 🌎</p>
+            <p>Telefeno de Contacto: 241557800😁</p>
+        </footer>
+    </div>
+
+    <script>
+        let cart = [];
+        let currentProduct = null;
+
+        const productDetails = {
+            c1: { description: "Noir Essence es una fragancia sofisticada que captura la esencia del atardecer en un jardín secreto.", topNotes: "Naranja Sanguina, Bergamota, Limón Siciliano", heartNotes: "Jazmín, Rosa de Damasco, Geranio", baseNotes: "Sándalo, Pachulí, Vainilla, Musgo de Roble", concentration: "Eau de Parfum", longevity: "8-10 horas", season: "Otoño e Invierno", occasion: "Noche, eventos formales, citas románticas", inspiration: "La belleza efímera del atardecer" },
+            c2: { description: "Éclat Des Fleur Pour Homme es la firma invisible del hombre moderno.", topNotes: "Naranja Amarga, Lavanda, Bergamota", heartNotes: "Tabaco Dulce, Flor de Azahar, Canela", baseNotes: "Ámbar Gris, Vainilla, Sándalo, Cuero", concentration: "Eau de Toilette", longevity: "6-8 horas", season: "Primavera y Otoño", occasion: "Uso diario, oficina, reuniones informales", inspiration: "La elegancia discreta del caballero contemporáneo" },
+            c3: { description: "Una fragancia audaz que despierta los sentidos con su explosión de notas florales y dulces.", topNotes: "Pera Verde, Manzana Roja, Bergamota", heartNotes: "Peonía, Algodón de Azúcar, Lirio", baseNotes: "Almizcle Blanco, Vainilla, Sándalo", concentration: "Eau de Parfum", longevity: "7-9 horas", season: "Primavera y Verano", occasion: "Fiestas, eventos sociales, citas", inspiration: "La energía vibrante de la vida urbana" },
+            c4: { description: "Feromonas es una fragancia magnética diseñada para despertar la atracción natural.", topNotes: "Pimienta Negra, Cardamomo, Jengibre", heartNotes: "Cuero, Tabaco, Violeta", baseNotes: "Pachulí, Incienso, Vainilla, Musgo", concentration: "Extrait de Parfum", longevity: "10-12 horas", season: "Otoño e Invierno", occasion: "Noche, citas, ocasiones especiales", inspiration: "El poder de atracción de las feromonas humanas" },
+            d1: { description: "Fragancia Apasionante es un elixir tropical que transporta tus sentidos a playas paradisíacas.", topNotes: "Coco, Piña, Mango", heartNotes: "Flor de Tiaré, Ylang-Ylang, Jazmín", baseNotes: "Miel, Vainilla, Sándalo Blanco", concentration: "Eau de Parfum", longevity: "8-10 horas", season: "Primavera y Verano", occasion: "Día, vacaciones, eventos informales", inspiration: "La belleza exótica de las islas tropicales" },
+            d2: { description: "Fragancia Suave es una sinfonía aromática que abraza tu piel con delicadeza.", topNotes: "Bergamota, Neroli, Hojas de Violeta", heartNotes: "Iris, Rosa de Bulgaria, Incienso", baseNotes: "Madera de Cedro, Sándalo, Almizcle", concentration: "Eau de Toilette", longevity: "6-8 horas", season: "Todo el año", occasion: "Uso diario, oficina, reuniones", inspiration: "La elegancia clásica y la sofisticación discreta" },
+            d3: { description: "Fragancia Fuerte es una declaración de poder y confianza.", topNotes: "Café Negro, Pimienta Rosa, Bergamota", heartNotes: "Jazmín Sambac, Rosa Turca, Tuberosa", baseNotes: "Vetiver, Pachulí, Cacao, Vainilla", concentration: "Extrait de Parfum", longevity: "10-12 horas", season: "Otoño e Invierno", occasion: "Noche, eventos formales, ocasiones especiales", inspiration: "La dualidad de la mujer moderna" },
+            d4: { description: "Fragancia Floral es un jardín en botella que celebra la belleza de las flores.", topNotes: "Lavanda, Salvia, Bergamota", heartNotes: "Rosa Damascena, Peonía, Flor de Loto", baseNotes: "Musk, Sándalo, Ambar", concentration: "Eau de Parfum", longevity: "7-9 horas", season: "Primavera y Verano", occasion: "Día, eventos sociales, ocasiones especiales", inspiration: "La belleza efímera de las flores" },
+            a1: { description: "Fragancia Alma es una explosión de juventud y energía.", topNotes: "Rosa Fresca, Frambuesa, Mandarina", heartNotes: "Lirio del Valle, Peonía, Freesia", baseNotes: "Grosella Negra, Almizcle Blanco, Sándalo", concentration: "Eau de Toilette", longevity: "5-7 horas", season: "Primavera y Verano", occasion: "Uso diario, escuela, actividades sociales", inspiration: "La energía vibrante de la juventud" },
+            a2: { description: "TOMFORD es una declaración de lujo y sofisticación para la generación joven.", topNotes: "Saffrón, Pimienta Negra, Bergamota", heartNotes: "Oud, Praliné, Ciruela Negra", baseNotes: "Tabaco, Licor, Vainilla, Cuero", concentration: "Extrait de Parfum", longevity: "10-12 horas", season: "Otoño e Invierno", occasion: "Noche, eventos especiales, ocasiones formales", inspiration: "El lujo contemporáneo y la expresión individual" },
+            a3: { description: "Fragancia Platino es la esencia del éxito y la ambición.", topNotes: "Pera, Manzana Verde, Freesia", heartNotes: "Haba Tonka, Jazmín, Rosa", baseNotes: "Ambar, Vainilla, Sándalo, Musgo", concentration: "Eau de Parfum", longevity: "8-10 horas", season: "Todo el año", occasion: "Uso diario, oficina, eventos profesionales", inspiration: "El brillo del metal precioso y la ambición" },
+            a4: { description: "Jeune Holuar es una explosión de energía fresca y vibrante.", topNotes: "Menta, Jengibre, Limón, Notas Ozónicas", heartNotes: "Agua de Mar, Sal, Lavanda", baseNotes: "Musk, Alga Marina, Sándalo", concentration: "Eau de Toilette", longevity: "6-8 horas", season: "Primavera y Verano", occasion: "Deporte, actividades al aire libre, uso casual", inspiration: "La energía pura de la naturaleza" },
+            n1: { description: "Aventura Cítrica es un viaje sensorial diseñado para los pequeños exploradores.", topNotes: "Pomelo, Mandarina, Limón", heartNotes: "Magnolia, Flor de Naranjo, Manzana Verde", baseNotes: "Algodón de Azúcar, Vainilla, Musgo", concentration: "Eau de Cologne", longevity: "4-6 horas", season: "Primavera y Verano", occasion: "Uso diario, juegos, actividades escolares", inspiration: "La curiosidad infantil y la emoción de descubrir el mundo" },
+            n2: { description: "Deporte Extremo es la fragancia perfecta para niños activos y aventureros.", topNotes: "Limón, Mandarina, Menta", heartNotes: "Pino, Eucalipto, Jengibre", baseNotes: "Cedro, Vetiver, Almizcle", concentration: "Eau de Toilette", longevity: "6-8 horas", season: "Todo el año", occasion: "Deportes, actividades al aire libre, uso diario", inspiration: "La energía ilimitada de la infancia" },
+            na1: { description: "Sueño de Princesa es un cuento de hadas en una fragancia.", topNotes: "Fresa, Frambuesa, Caramelo", heartNotes: "Peonía, Lirio, Vainilla", baseNotes: "Almizcle Dulce, Azúcar Cotton, Sándalo", concentration: "Eau de Toilette", longevity: "5-7 horas", season: "Primavera y Verano", occasion: "Fiestas, ocasiones especiales, uso diario", inspiration: "La magia de los cuentos de hadas" },
+            na2: { description: "Burbujas de Magia es una fragancia etérea y delicada que captura la esencia de la fantasía infantil.", topNotes: "Melocotón, Pera, Lichi", heartNotes: "Fresia, Peonía, Lirio del Valle", baseNotes: "Almizcle Blanco, Vainilla, Sándalo", concentration: "Eau de Cologne", longevity: "4-6 horas", season: "Primavera y Verano", occasion: "Uso diario, juegos, actividades escolares", inspiration: "La fantasía infantil y la magia de los mundos imaginarios" },
+            m1: { description: "Aroma a Mañana es una fragancia fresca y energética diseñada para acompañar las aventuras matutinas de tu compañero canino.", topNotes: "Limón, Menta, Eucalipto", heartNotes: "Lavanda, Manzanilla, Aloe Vera", baseNotes: "Algodón Fresco, Musgo Blanco, Almizcle Suave", concentration: "Eau de Cologne", longevity: "3-5 horas", season: "Todo el año", occasion: "Uso diario, después del baño, antes de paseos", inspiration: "La energía de un nuevo día y la alegría de los paseos matutinos" },
+            m2: { description: "Frescura del Bosque es una fragancia natural y equilibrada que respeta la sensibilidad olfativa de tu felino.", topNotes: "Hierba Fresca, Menta, Limón", heartNotes: "Camomila, Lavanda, Flor de Til", baseNotes: "Madera de Pino, Musgo, Almizcle Suave", concentration: "Eau de Cologne", longevity: "3-5 horas", season: "Todo el año", occasion: "Uso diario, después del aseo, para crear ambiente relajante", inspiration: "La conexión de los gatos con la naturaleza" },
+            l1: { description: "Éclat Pride es una celebración de la diversidad y la autenticidad.", topNotes: "Arcoíris de Frutas, Bergamota, Limón", heartNotes: "Flor de Loto, Jazmín, Rosa", baseNotes: "Sándalo, Vainilla, Almizcle", concentration: "Eau de Parfum", longevity: "8-10 horas", season: "Todo el año", occasion: "Eventos, uso diario, celebraciones", inspiration: "La diversidad del arcoíris y la belleza de la expresión individual" },
+            l2: { description: "Libertad Absoluta es una fragancia que rompe barreras y desafía convenciones.", topNotes: "Limón, Jengibre, Cardamomo", heartNotes: "Lavanda, Vara de Oro, Flor de Naranjo", baseNotes: "Vetiver, Pachulí, Cuero, Almizcle", concentration: "Eau de Parfum", longevity: "8-10 horas", season: "Todo el año", occasion: "Uso diario, eventos, ocasiones especiales", inspiration: "La libertad de expresión y la ruptura de barreras" }
+        };
+
+        const formatPrice = (price) => {
+            return new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', minimumFractionDigits: 0 }).format(price);
+        };
+
+        const showNotification = () => {
+            const notification = document.getElementById('cart-notification');
+            notification.classList.add('show');
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 1500);
+        };
+
+        const updateCartDisplay = () => {
+            const cartItemsContainer = document.getElementById('cart-items-container');
+            const cartTotalAmount = document.getElementById('cart-total-amount');
+            const cartCount = document.getElementById('cart-count');
+            const cartItemCount = document.getElementById('cart-item-count');
+            const emptyCartMessage = document.getElementById('empty-cart-message');
+
+            let total = 0;
+            let count = 0;
+
+            cartItemsContainer.innerHTML = '';
+
+            if (cart.length === 0) {
+                cartItemsContainer.appendChild(emptyCartMessage);
+                emptyCartMessage.style.display = 'block';
+            } else {
+                emptyCartMessage.style.display = 'none';
+
+                cart.forEach(item => {
+                    const quantity = item.quantity || 1;
+                    total += item.price * quantity;
+                    count += quantity;
+
+                    const itemElement = document.createElement('div');
+                    itemElement.classList.add('cart-item');
+                    itemElement.innerHTML = `
+                <img src="${item.img}" alt="${item.name}">
+                <div class="item-details">
+                    <h4>${item.name}</h4>
+                    <p>${item.category}</p>
+                    <p>${formatPrice(item.price)} x ${quantity} = ${formatPrice(item.price * quantity)}</p>
+                </div>
+                <button onclick="removeItem('${item.id}')" style="background: none; border: none; color: #FF0000; cursor: pointer; font-size: 1.5em;">
+                    &times;
+                </button>
+            `;
+                    cartItemsContainer.appendChild(itemElement);
+                });
+            }
+
+            cartCount.textContent = count;
+            cartItemCount.textContent = count;
+            cartTotalAmount.textContent = formatPrice(total);
+        };
+
+        const removeItem = (id) => {
+            const indexToRemove = cart.findIndex(item => item.id === id);
+            if (indexToRemove !== -1) {
+                cart.splice(indexToRemove, 1);
+                updateCartDisplay();
+            }
+        };
+
+        const toggleCart = () => {
+            document.getElementById('cart-section').classList.toggle('open');
+        };
+
+        const showProductModal = (product) => {
+            currentProduct = product;
+            const details = productDetails[product.id.split('-')[0]] || {};
+            document.getElementById('modal-name').textContent = product.name;
+            document.getElementById('modal-category').textContent = product.category;
+            document.getElementById('modal-description').textContent = details.description || 'Una fragancia única con notas distintivas.';
+            document.getElementById('modal-price').textContent = formatPrice(product.price);
+            document.getElementById('modal-image').src = product.img;
+            document.getElementById('modal-image').alt = product.name;
+            document.getElementById('modal-top-notes').textContent = details.topNotes || 'Información no disponible';
+            document.getElementById('modal-heart-notes').textContent = details.heartNotes || 'Información no disponible';
+            document.getElementById('modal-base-notes').textContent = details.baseNotes || 'Información no disponible';
+            document.getElementById('modal-concentration').textContent = details.concentration || 'Eau de Parfum';
+            document.getElementById('modal-longevity').textContent = details.longevity || '6-8 horas';
+            document.getElementById('modal-season').textContent = details.season || 'Todo el año';
+            document.getElementById('modal-occasion').textContent = details.occasion || 'Uso diario';
+            document.getElementById('modal-inspiration').textContent = details.inspiration || 'La belleza de la expresión individual';
+            document.getElementById('product-modal').classList.add('active');
+        };
+
+        const closeProductModal = () => {
+            document.getElementById('product-modal').classList.remove('active');
+            currentProduct = null;
+        };
+
+        const addModalProductToCart = () => {
+            if (currentProduct) {
+
+                const baseId = currentProduct.id.split('-')[0];
+                const existingProduct = cart.find(item => item.id.split('-')[0] === baseId);
+
+                if (existingProduct) {
+
+                    existingProduct.quantity = (existingProduct.quantity || 1) + 1;
+                } else {
+
+                    const newProduct = {
+                        ...currentProduct,
+                        quantity: 1
+                    };
+                    cart.push(newProduct);
+                }
+
+                showNotification();
+                updateCartDisplay();
+                closeProductModal();
+            }
+        };
+
+        const showCheckoutModal = () => {
+            if (cart.length === 0) return;
+            document.getElementById('checkout-modal').classList.add('active');
+            updateCheckoutSummary();
+        };
+
+        const closeCheckoutModal = () => {
+            document.getElementById('checkout-modal').classList.remove('active');
+        };
+
+        const updateCheckoutSummary = () => {
+            const checkoutItems = document.getElementById('checkout-items');
+            const subtotal = document.getElementById('checkout-subtotal');
+            const shipping = document.getElementById('checkout-shipping');
+            const tax = document.getElementById('checkout-tax');
+            const discount = document.getElementById('checkout-discount');
+            const total = document.getElementById('checkout-total');
+            let subtotalAmount = 0;
+            checkoutItems.innerHTML = '';
+            cart.forEach(item => {
+                const quantity = item.quantity || 1;
+                const itemTotal = item.price * quantity;
+                subtotalAmount += itemTotal;
+
+                const itemElement = document.createElement('div');
+                itemElement.classList.add('order-item');
+                itemElement.innerHTML = `
+    <img src="${item.img}" alt="${item.name}">
+    <div class="order-item-details">
+    <h4>${item.name}</h4>
+    <p>${item.category}</p>
+    <p>Cantidad: ${quantity}</p>
+    </div>
+    <div class="order-item-price">
+    <p>${formatPrice(itemTotal)}</p>
+    </div>
+    `;
+                checkoutItems.appendChild(itemElement);
+            });
+            const shippingAmount = subtotalAmount > 1000 ? 0 : 150;
+            const taxAmount = subtotalAmount * 0.16;
+            const discountAmount = 0;
+            const totalAmount = subtotalAmount + shippingAmount + taxAmount - discountAmount;
+            subtotal.textContent = formatPrice(subtotalAmount);
+            shipping.textContent = formatPrice(shippingAmount);
+            tax.textContent = formatPrice(taxAmount);
+            discount.textContent = formatPrice(discountAmount);
+            total.textContent = formatPrice(totalAmount);
+        };
+
+        const handlePaymentMethodChange = (method) => {
+            const creditCardForm = document.getElementById('credit-card-form');
+            const paypalForm = document.getElementById('paypal-form');
+            const transferForm = document.getElementById('transfer-form');
+            creditCardForm.style.display = 'none';
+            paypalForm.style.display = 'none';
+            transferForm.style.display = 'none';
+            if (method === 'credit-card') {
+                creditCardForm.style.display = 'block';
+            } else if (method === 'paypal') {
+                paypalForm.style.display = 'block';
+            } else if (method === 'transfer') {
+                transferForm.style.display = 'block';
+            }
+        };
+
+        const confirmOrder = () => {
+            const name = document.getElementById('checkout-name').value;
+            const email = document.getElementById('checkout-email').value;
+            const phone = document.getElementById('checkout-phone').value;
+            const address = document.getElementById('checkout-address').value;
+            const city = document.getElementById('checkout-city').value;
+            const state = document.getElementById('checkout-state').value;
+            const zip = document.getElementById('checkout-zip').value;
+            const acceptTerms = document.getElementById('accept-terms').checked;
+
+            if (!name || !email || !phone || !address || !city || !state || !zip || !acceptTerms) {
+                alert('Por favor, completa todos los campos obligatorios y acepta los términos y condiciones.');
+                return;
+            }
+
+            closeCheckoutModal();
+
+            const successNotification = document.getElementById('purchase-success-notification');
+            successNotification.classList.add('show');
+
+            cart = [];
+            updateCartDisplay();
+
+            setTimeout(() => {
+                successNotification.classList.remove('show');
+            }, 4000);
+        };
+
+        document.getElementById('login-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const nombreInput = document.getElementById('nombre');
+            const apellidoInput = document.getElementById('apellido');
+            const mainContent = document.getElementById('main-content');
+            const loginScreen = document.getElementById('login-screen');
+            const welcomeUser = document.getElementById('welcome-user');
+            const userName = nombreInput.value.trim() + " " + apellidoInput.value.trim();
+            if (userName) {
+                welcomeUser.textContent = userName;
+                loginScreen.style.opacity = '0';
+                setTimeout(() => {
+                    loginScreen.style.display = 'none';
+                    mainContent.style.display = 'block';
+                }, 500);
+            }
+        });
+
+        document.getElementById('close-modal').addEventListener('click', closeProductModal);
+        document.getElementById('modal-close').addEventListener('click', closeProductModal);
+        document.getElementById('modal-add-to-cart').addEventListener('click', addModalProductToCart);
+
+        document.getElementById('product-modal').addEventListener('click', function (e) {
+            if (e.target === this) {
+                closeProductModal();
+            }
+        });
+
+        document.getElementById('close-checkout').addEventListener('click', closeCheckoutModal);
+        document.getElementById('cancel-checkout').addEventListener('click', closeCheckoutModal);
+        document.getElementById('checkout-button').addEventListener('click', showCheckoutModal);
+        document.getElementById('confirm-order').addEventListener('click', confirmOrder);
+
+        document.getElementById('main-content').addEventListener('click', function (e) {
+            if (e.target.classList.contains('btn-add')) {
+                e.stopPropagation();
+                const card = e.target.closest('.product-card');
+                const productId = card.dataset.id;
+
+                const existingProduct = cart.find(item => item.id.split('-')[0] === productId);
+
+                if (existingProduct) {
+
+                    existingProduct.quantity = (existingProduct.quantity || 1) + 1;
+                } else {
+
+                    const product = {
+                        id: `${productId}-${Date.now()}`,
+                        name: card.dataset.name,
+                        price: parseFloat(card.dataset.price),
+                        category: card.dataset.category,
+                        img: card.querySelector('img').src,
+                        quantity: 1
+                    };
+                    cart.push(product);
+                }
+
+                showNotification();
+                updateCartDisplay();
+            }
+            else if (e.target.closest('.product-card') && !e.target.classList.contains('btn-add')) {
+                const card = e.target.closest('.product-card');
+                const product = {
+                    id: `${card.dataset.id}-${Date.now()}`,
+                    name: card.dataset.name,
+                    price: parseFloat(card.dataset.price),
+                    category: card.dataset.category,
+                    img: card.querySelector('img').src,
+                    description: card.querySelector('.category').textContent
+                };
+                showProductModal(product);
+            }
+        });
+
+        document.getElementById('cart-icon').addEventListener('click', toggleCart);
+        document.getElementById('close-cart').addEventListener('click', toggleCart);
+
+        document.querySelectorAll('.payment-method').forEach(method => {
+            method.addEventListener('click', function () {
+                document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('selected'));
+                this.classList.add('selected');
+                handlePaymentMethodChange(this.dataset.method);
+            });
+        });
+
+        updateCartDisplay();
+    </script>
+
+</body>
+
+</html>
